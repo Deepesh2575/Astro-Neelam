@@ -54,18 +54,22 @@ if(canvas) {
     camera.position.set(0, 40, 80); // Cinematic wide view
     camera.lookAt(0, 0, 0);
 
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    // Optimize renderer dynamically based on device
+    const isMobile = window.innerWidth < 768;
     
-    // Enable Realistic Shadows!
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap; 
+    // Antialiasing disabled on mobile for better performance
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !isMobile, powerPreference: "high-performance" });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    
+    // Reduce pixel ratio limit for mobile to save GPU fill rate
+    renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio, 1.5));
+    
+    // Make shadows much lighter weight
+    renderer.shadowMap.enabled = !isMobile; // Disable shadows on mobile to drastically improve performance
+    renderer.shadowMap.type = THREE.PCFShadowMap; // Use faster PCF rather than PCFSoft
     // Tone mapping for realistic cinematic exposure
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.0;
-    
-    const isMobile = window.innerWidth < 768;
 
     // --- Texture Loading ---
     const textureLoader = new THREE.TextureLoader();
@@ -99,10 +103,9 @@ if(canvas) {
     const sunLight = new THREE.PointLight(0xfffaec, 8, 800);
     sunLight.position.set(0, 0, 0);
     sunLight.castShadow = true;
-    // VERY IMPORTANT for iPhone: PointLight shadow maps are cube maps (6 faces).
-    // 4096 cube map uses ~400MB of VRAM, crashing iOS Safari. Max 512-1024 for mobile.
-    sunLight.shadow.mapSize.width = isMobile ? 512 : 1024; 
-    sunLight.shadow.mapSize.height = isMobile ? 512 : 1024;
+    // Lower shadow map size significantly for better performance
+    sunLight.shadow.mapSize.width = 512; 
+    sunLight.shadow.mapSize.height = 512;
     sunLight.shadow.camera.near = 5;
     sunLight.shadow.camera.far = 150;
     sunLight.shadow.bias = -0.001; // Prevent shadow acne effectively
@@ -112,7 +115,8 @@ if(canvas) {
     scene.add(solarSystemGroup);
 
     // --- The Sun (Intense glowing star effect) ---
-    const sunGeo = new THREE.SphereGeometry(6, 64, 64);
+    const planetSegments = isMobile ? 16 : 32; // Lower geometry complexity
+    const sunGeo = new THREE.SphereGeometry(6, planetSegments, planetSegments);
     const sunMat = new THREE.MeshBasicMaterial({ map: texSun }); 
     const sun = new THREE.Mesh(sunGeo, sunMat);
     solarSystemGroup.add(sun);
@@ -133,7 +137,7 @@ if(canvas) {
             blending: THREE.AdditiveBlending,
             side: THREE.BackSide
         });
-        const glowMesh = new THREE.Mesh(new THREE.SphereGeometry(g.size, 64, 64), glowMat);
+        const glowMesh = new THREE.Mesh(new THREE.SphereGeometry(g.size, planetSegments, planetSegments), glowMat);
         sun.add(glowMesh);
         glowMeshes.push(glowMesh);
     });
@@ -185,7 +189,7 @@ if(canvas) {
         solarSystemGroup.add(pathLine);
 
         // Planet using standard material for accurate light response
-        const pGeo = new THREE.SphereGeometry(data.size, 64, 64);
+        const pGeo = new THREE.SphereGeometry(data.size, planetSegments, planetSegments);
         let pMat;
         
         if (data.isEarth) {
@@ -226,12 +230,12 @@ if(canvas) {
                 blending: THREE.AdditiveBlending,
                 side: THREE.BackSide
             });
-            const atmosMesh = new THREE.Mesh(new THREE.SphereGeometry(data.size * 1.15, 64, 64), atmosMat);
+            const atmosMesh = new THREE.Mesh(new THREE.SphereGeometry(data.size * 1.15, planetSegments, planetSegments), atmosMat);
             planet.add(atmosMesh);
 
             // Cloud layer specific to Earth
             if (data.isEarth) {
-                const cloudGeo = new THREE.SphereGeometry(data.size * 1.015, 64, 64);
+                const cloudGeo = new THREE.SphereGeometry(data.size * 1.015, planetSegments, planetSegments);
                 const cloudMat = new THREE.MeshStandardMaterial({
                     map: texEarthClouds,
                     transparent: true,
@@ -245,7 +249,7 @@ if(canvas) {
                 planet.add(earthClouds);
                 
                 // Earth Moon
-                const moonGeo = new THREE.SphereGeometry(data.size * 0.27, 32, 32);
+                const moonGeo = new THREE.SphereGeometry(data.size * 0.27, 16, 16);
                 const moonMat = new THREE.MeshStandardMaterial({ map: texMoon, roughness: 1.0, metalness: 0.0 });
                 const moon = new THREE.Mesh(moonGeo, moonMat);
                 moon.castShadow = true;
@@ -261,7 +265,7 @@ if(canvas) {
 
         // Realistic Rings for Saturn
         if (data.hasRings) {
-            const ringGeo = new THREE.RingGeometry(data.size * 1.3, data.size * 2.5, 128);
+            const ringGeo = new THREE.RingGeometry(data.size * 1.3, data.size * 2.5, isMobile ? 64 : 128);
             const ringMat = new THREE.MeshStandardMaterial({ 
                 map: texSaturnRing,
                 side: THREE.DoubleSide, 
@@ -294,8 +298,8 @@ if(canvas) {
     });
 
     // --- InstancedMesh Asteroid Belt ---
-    const asteroidCount = isMobile ? 1000 : 3000;
-    const astGeo = new THREE.DodecahedronGeometry(0.1, 1);
+    const asteroidCount = isMobile ? 300 : 1000;
+    const astGeo = new THREE.DodecahedronGeometry(0.1, 0); // No extra subdivisions
     const astMat = new THREE.MeshStandardMaterial({ color: 0x888888, roughness: 0.9 });
     const asteroidBelt = new THREE.InstancedMesh(astGeo, astMat, asteroidCount);
     
@@ -319,12 +323,12 @@ if(canvas) {
     solarSystemGroup.add(asteroidBelt);
 
     // --- Space Environment (Dynamic Stars & Dust) ---
-    const starfieldGeo = new THREE.SphereGeometry(2000, 64, 64);
+    const starfieldGeo = new THREE.SphereGeometry(2000, 32, 32);
     const starfieldMat = new THREE.MeshBasicMaterial({ color: 0x010103, side: THREE.BackSide });
     scene.add(new THREE.Mesh(starfieldGeo, starfieldMat));
 
     const starsGeo = new THREE.BufferGeometry();
-    const starsCount = isMobile ? 3000 : 8000;
+    const starsCount = isMobile ? 800 : 2500;
     const starsPos = new Float32Array(starsCount * 3);
     const starsColors = new Float32Array(starsCount * 3);
     
@@ -349,7 +353,7 @@ if(canvas) {
     scene.add(stars);
 
     const dustGeo = new THREE.BufferGeometry();
-    const dustCount = isMobile ? 500 : 1500;
+    const dustCount = isMobile ? 150 : 500;
     const dustPos = new Float32Array(dustCount * 3);
     for(let i=0; i < dustCount * 3; i+=3) {
         dustPos[i] = (Math.random() - 0.5) * 300;
