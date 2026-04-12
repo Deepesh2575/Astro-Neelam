@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Three.js for 3D Cosmic Background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/loaders/GLTFLoader.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Document</title>
+      <style>
+   body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: #f4f4f9;
+    }
+
+    .topic {
+      font-size: 26px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .box button {
+      background: #4CAF50;
+      border: none;
+      border-radius: 50%;
+      padding: 15px 20px;
+      cursor: pointer;
+      font-size: 24px;
+      color: white;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .box button:hover {
+      background: #388E3C;
+      transform: scale(1.1);
+    }
+
+    .box button:active {
+      transform: scale(0.95);
+    }
+  </style>
+</head>
+<body>
+   
+
+   <div class="topic">🎤 Ayush Assistant</div>
+  <img src="assets/whatsapp-images/a--2.gif" alt="Assistant GIF" width="250">
+  
+  <div class="box">
+    <button id="micBtn">
+      <i id="micIcon" class="fa-solid fa-microphone-lines-slash"></i>
+    </button>
+  </div>
+
+
+
+
+  <script>
+    const micBtn = document.getElementById("micBtn");
+    const micIcon = document.getElementById("micIcon");
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+      alert("❌ Your browser does not support Speech Recognition. Please use Chrome.");
+    } else {
+      const recognition = new SpeechRecognition();
+      recognition.lang = "en-US";
+      recognition.continuous = false;
+      recognition.interimResults = false;
+
+      let listening = false;
+
+      micBtn.addEventListener("click", () => {
+        if (!listening) {
+          recognition.start();
+          listening = true;
+          micIcon.classList.replace("fa-microphone-lines-slash", "fa-microphone-lines");
+          speak("Hello, I am ayush. Please say a command like go home page, go about page, go certificate page, go services page or go astrology page.");
+        } else {
+          recognition.stop();
+        }
+      });
+
+        
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript.toLowerCase();
+        console.log("Heard:", transcript);
+
+        if (transcript.includes("home")) {
+          speak("Going to home Page");
+          setTimeout(() => window.location.href = "home.html", 2000);
+        } 
+        else if (transcript.includes("about")) {
+          speak("Going to About Page");
+          setTimeout(() => window.location.href = "about.html", 2000);
+        } 
+        else if (transcript.includes("certificate")) {
+          speak("Going to Certificate Page");
+          setTimeout(() => window.location.href = "certificate.html", 2000);
+        }
+        else if (transcript.includes("service")) {
+          speak("Going to Services Page");
+          setTimeout(() => window.location.href = "services.html", 2000);
+        }
+        else if (transcript.includes("astrology")) {
+          speak("Going to Astrology Page");
+          setTimeout(() => window.location.href = "astrology.html", 2000);
+        }
+         else {
+          speak("good night.");
+        }
+       
+      };
+
+      recognition.onend = () => {
+        listening = false;
+        micIcon.classList.replace("fa-microphone-lines", "fa-microphone-lines-slash");
+      };
+    }
+
+    function speak(text) {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "en-US";
+      utterance.rate = 1;
+      utterance.pitch = 1;
+      speechSynthesis.speak(utterance);
+  }
+  </script>
+</body>
+</html>

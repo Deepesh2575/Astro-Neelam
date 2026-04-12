@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astro Neelam | 3D Cosmic Experience</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <!-- 3D Canvas Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <header class="glass-header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="home.html">
+                    <img src="assets/img/802f368a-6415-4f42-8184-a4f618b8ed82.png" alt="Astro Logo" class="logo-img">
+                </a>
+            </div>
+            
+            <div class="menu-toggle"><i class="fa-solid fa-bars"></i></div>
+            
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="home.html" class="active">Home</a></li>
+                    <li><a href="About.html">About</a></li>
+                    <li><a href="service.html">Services</a></li>
+                    <li><a href="Astrology.html">Astrology</a></li>
+                    <li><a href="learning.html">Learning</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="#" class="login-btn-nav">Login / Sign Up</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section container">
+            <div class="hero-content glass-card" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.2">
+                <h1 class="hero-title">Unlock Your Cosmic Potential</h1>
+                <p class="hero-subtitle">Experience profound Vedic astrology, Vastu Shastra, and spiritual healing. Let the stars guide your journey to success and harmony.</p>
+                <a href="#services" class="primary-btn">Explore Our Services</a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about-section container">
+            <div class="about-grid">
+                <div class="text-content glass-card" data-tilt data-tilt-max="3">
+                    <h2 class="section-subtitle">What Do We Do?</h2>
+                    <h1 class="section-title">Astro Neelam</h1>
+                    <p>Welcome to the world of divine wisdom, cosmic insight, and transformational guidance. 
+                        We bring you trusted, traditional, and time-tested results in the field of Vedic astrology, 
+                        palmistry, Vastu Shastra, and spiritual healing sciences.</p>
+                    <p>With over 15 years of experience, our guidance has illuminated the paths of 
+                        thousands across the globe, resolving life's most complex challenges.</p>
+                </div>
+                <div class="image-content glass-card" data-tilt data-tilt-max="5">
+                    <img src="assets/images/c8f398d6-2bc1-42a8-ae3a-4e1ba2802d3e.jpg" alt="Astrology Guidance">
+                </div>
+            </div>
+        </section>
+
+        <!-- Zodiac Section -->
+        <section class="zodiac-section container">
+            <div class="section-header text-center">
+                <h2 class="section-subtitle">Cosmic Influence</h2>
+                <h1 class="section-title">The 12 Zodiac Signs</h1>
+            </div>
+            <div class="zodiac-grid">
+                <div class="zodiac-card glass-card" data-tilt data-tilt-scale="1.05">
+                    <div class="card-img-wrapper"><img src="assets/png/Mesha (Aries).png" alt="Aries"></div>
+                    <h3>Mesha</h3>
+                </div>
+                <div class="zodiac-card glass-card" data-tilt data-tilt-scale="1.05">
+                    <div class="card-img-wrapper"><img src="assets/png/veda-vrishabha-taurus.png" alt="Taurus"></div>
+                    <h3>Vrishabha</h3>
+                </div>
+                <div class="zodiac-card glass-card" data-tilt data-tilt-scale="1.05">
+                    <div class="card-img-wrapper"><img src="assets/png/Mithuna.png" alt="Gemini"></div>
+                    <h3>Mithuna</h3>
+                </div>
+                <div class="zodiac-card glass-card" data-tilt data-tilt-scale="1.05">
+                    <div class="card-img-wrapper"><img src="assets/png/Karka.webp" alt="Cancer"></div>
+                    <h3>Karka</h3>
+                </div>
+                <div class="zodiac-card glass-card" data-tilt data-tilt-scale="1.05">
+                    <div class="card-img-wrapper"><img src="assets/png/Simha.png" alt="Leo"></div>
+                    <h3>Simha</h3>
+                </div>
+                <div class="zodiac-card glass-card" data-tilt data-tilt-scale="1.05">
+                    <div class="card-img-wrapper"><img src="assets/png/Kanya.png" alt="Virgo"></div>
+                    <h3>Kanya</h3>
+                </div>
+                <div class="zodiac-card glass-card" data-tilt data-tilt-scale="1.05">
+                    <div class="card-img-wrapper"><img src="assets/png/Tula-Rashi-The-Balanced-and-Harmonious-Sign-in-Vedic-Astrology-Hindufaqs.webp" alt="Libra"></div>
+                    <h3>Tula</h3>
+                </div>
+                <div class="zodiac-card glass-card" data-tilt data-tilt-scale="1.05">
+                    <div class="card-img-wrapper"><img src="assets/png/Vrishchika.png" alt="Scorpio"></div>
+                    <h3>Vrishchika</h3>
+                </div>
+                <div class="zodiac-card glass-card" data-tilt data-tilt-scale="1.05">
+                    <div class="card-img-wrapper"><img src="assets/png/Dhanu.png" alt="Sagittarius"></div>
+                    <h3>Dhanu</h3>
+                </div>
+                <div class="zodiac-card glass-card" data-tilt data-tilt-scale="1.05">
+                    <div class="card-img-wrapper"><img src="assets/png/Makara.png" alt="Capricorn"></div>
+                    <h3>Makara</h3>
+                </div>
+                <div class="zodiac-card glass-card" data-tilt data-tilt-scale="1.05">
+                    <div class="card-img-wrapper"><img src="assets/png/Kumbha.png" alt="Aquarius"></div>
+                    <h3>Kumbha</h3>
+                </div>
+                <div class="zodiac-card glass-card" data-tilt data-tilt-scale="1.05">
+                    <div class="card-img-wrapper"><img src="assets/png/meena-rasi.png" alt="Pisces"></div>
+                    <h3>Meena</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="services-section container">
+            <div class="section-header text-center">
+                <h2 class="section-subtitle">Excellence in Practice</h2>
+                <h1 class="section-title">Our Premium Services</h1>
+            </div>
+            <div class="service-grid">
+                <div class="service-card glass-card" data-tilt data-tilt-scale="1.02">
+                    <div class="service-img-wrapper"><img src="assets/images/marriage-4226896_640.jpg" alt="Marriage"></div>
+                    <div class="service-info">
+                        <h3>Marriage & Relationship</h3>
+                        <p>Find harmony in love and marital life with astrological remedies.</p>
+                    </div>
+                </div>
+                <div class="service-card glass-card" data-tilt data-tilt-scale="1.02">
+                    <div class="service-img-wrapper"><img src="assets/images/hd-wallpaper-7742822_1280.png" alt="Vastu"></div>
+                    <div class="service-info">
+                        <h3>Vastu Remedies</h3>
+                        <p>Attract positivity and prosperity in your home or office space.</p>
+                    </div>
+                </div>
+                <div class="service-card glass-card" data-tilt data-tilt-scale="1.02">
+                    <div class="service-img-wrapper"><img src="assets/images/graha-shanti-puja.jpg" alt="Puja"></div>
+                    <div class="service-info">
+                        <h3>Grah Shanti Puja</h3>
+                        <p>Pacify malefic planetary effects through authentic rituals.</p>
+                    </div>
+                </div>
+                <div class="service-card glass-card" data-tilt data-tilt-scale="1.02">
+                    <div class="service-img-wrapper"><img src="assets/images/financial-issue---Elorus-Blog.jpg" alt="Finance"></div>
+                    <div class="service-info">
+                        <h3>Financial Problem Solutions</h3>
+                        <p>Overcome blockages preventing wealth and business growth.</p>
+                    </div>
+                </div>
+                <div class="service-card glass-card" data-tilt data-tilt-scale="1.02">
+                    <div class="service-img-wrapper"><img src="assets/images/ai-generated-9103319_1280.png" alt="Medical"></div>
+                    <div class="service-info">
+                        <h3>Medical Astrology</h3>
+                        <p>स्वास्थ्य और कल्याण पर Cosmic Influenceों को उजागर करें।</p>
+                    </div>
+                </div>
+                <div class="service-card glass-card" data-tilt data-tilt-scale="1.02">
+                    <div class="service-img-wrapper"><img src="assets/images/vastu-tips-for-good-health_0_1200.jpg" alt="Disputes"></div>
+                    <div class="service-info">
+                        <h3>Property Disputes</h3>
+                        <p>Navigate and resolve property blockages smoothly.</p>
+                    </div>
+                </div>
+                <div class="service-card glass-card" data-tilt data-tilt-scale="1.02">
+                    <div class="service-img-wrapper"><img src="assets/images/businessman-6138818_640.png" alt="Career"></div>
+                    <div class="service-info">
+                        <h3>Career Rise & Fall</h3>
+                        <p>Accelerate professional growth using astrological insights.</p>
+                    </div>
+                </div>
+                <div class="service-card glass-card" data-tilt data-tilt-scale="1.02">
+                    <div class="service-img-wrapper"><img src="assets/images/idea-6571827_640.png" alt="Guidance"></div>
+                    <div class="service-info">
+                        <h3>Planetary Effects Guidance</h3>
+                        <p>Comprehensive analysis of ongoing Dashas and Transits.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Counters -->
+        <section class="counter-section container">
+            <div class="counter-grid">
+                <div class="counter-card glass-card" data-tilt data-tilt-scale="1.05">
+                    <h1 class="count" data-target="15">0</h1>
+                    <p>Years of Experience</p>
+                </div>
+                <div class="counter-card glass-card" data-tilt data-tilt-scale="1.05">
+                    <h1 class="count" data-target="8">0</h1>
+                    <p>Premium Services</p>
+                </div>
+                <div class="counter-card glass-card" data-tilt data-tilt-scale="1.05">
+                    <h1 class="count" data-target="5000">0</h1>
+                    <p>Happy Customers</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="glass-footer">
+        <div class="container footer-grid">
+            <div class="footer-column">
+                <h3>Useful Links</h3>
+                <ul>
+                    <li><a href="About.html">About</a></li>
+                    <li><a href="service.html">Services</a></li>
+                    <li><a href="Astrology.html">Astrology</a></li>
+                    <li><a href="learning.html">Learning</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="#">Love & Marriage Solution</a></li>
+                    <li><a href="#">Business Problem Solution</a></li>
+                    <li><a href="#">Education Related</a></li>
+                    <li><a href="#">Foreign Settlement</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Connect With Us</h3>
+                <div class="social-links">
+                    <a href="#" class="glass-icon"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="glass-icon"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="glass-icon"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="glass-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Ayush Shrivastava | All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <!-- Three.js for 3D Cosmic Background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/loaders/GLTFLoader.js"></script>
+    
+    <!-- Vanilla Tilt for 3D Cards interactiveness -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+
+    <!-- Custom Script -->
+    <script src="assets/js/project.js"></script>
+    
+    <!-- Auth Modal HTML overlay -->
+    <div class="auth-modal-overlay" id="auth-modal-overlay">
+        <div class="auth-modal glass-card">
+            <span class="auth-close" id="auth-close">&times;</span>
+            <div class="auth-header">
+                <h2 id="auth-title">Welcome Back</h2>
+                <p id="auth-subtitle">Sign in to continue your cosmic journey.</p>
+            </div>
+            <form id="auth-form">
+                <div class="auth-form-group" id="name-group" style="display: none;">
+                    <label for="auth-name">Full Name</label>
+                    <input type="text" id="auth-name" class="auth-input" placeholder="e.g. Astro Neelam">
+                </div>
+                <div class="auth-form-group">
+                    <label for="auth-email">Email Address</label>
+                    <input type="email" id="auth-email" class="auth-input" placeholder="you@universe.com" required>
+                </div>
+                <div class="auth-form-group">
+                    <label for="auth-password">Password</label>
+                    <input type="password" id="auth-password" class="auth-input" placeholder="••••••••" required>
+                    <div class="auth-error" id="auth-error"></div>
+                </div>
+                <button type="submit" class="auth-btn" id="auth-submit">Sign In</button>
+            </form>
+            <div class="auth-footer">
+                <span id="auth-toggle-text">Don't have an account? </span>
+                <a id="auth-toggle-link">Sign up</a>
+            </div>
+        </div>
+    </div>
+    
+    <script src="assets/js/auth.js"></script>
+</body>
+</html>

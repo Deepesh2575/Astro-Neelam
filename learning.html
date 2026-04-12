@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning | Astro Neelam</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
+    <style>
+        .classroom-container {
+            display: flex;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .presentation-panel {
+            flex: 2;
+            min-width: 300px;
+        }
+
+        .slide-viewer {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--glass-border);
+        }
+
+        .slide-viewer img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: opacity 0.3s ease;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            background: var(--glass-bg);
+            padding: 15px 25px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .slide-btn {
+            background: transparent;
+            color: var(--primary-gold);
+            border: 1px solid var(--primary-gold);
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .slide-btn:hover:not(:disabled) {
+            background: var(--primary-gold);
+            color: #000;
+        }
+
+        .slide-btn:disabled {
+            border-color: rgba(226, 192, 116, 0.3);
+            color: rgba(226, 192, 116, 0.3);
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-panel {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .instructor-card {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .instructor-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary-gold);
+            margin-bottom: 15px;
+        }
+
+        .module-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .module-list li {
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .module-list li:hover {
+            background: rgba(226, 192, 116, 0.1);
+        }
+
+        .module-list li:last-child {
+            border-bottom: none;
+        }
+
+        .module-list i {
+            color: var(--primary-gold);
+        }
+
+        .empty-state {
+            color: var(--text-light);
+            text-align: center;
+            font-size: 1.2rem;
+            padding: 40px;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="bg-canvas"></canvas>
+
+    <header class="glass-header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="home.html"><img src="assets/img/802f368a-6415-4f42-8184-a4f618b8ed82.png" alt="Astro Logo" class="logo-img"></a>
+            </div>
+            <div class="menu-toggle"><i class="fa-solid fa-bars"></i></div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="About.html">About</a></li>
+                    <li><a href="service.html">Services</a></li>
+                    <li><a href="Astrology.html">Astrology</a></li>
+                    <li><a href="learning.html" class="active">Learning</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main style="padding-top: 50px;">
+        <section class="container">
+            <div class="section-header text-center">
+                <h2 class="section-subtitle">Virtual Classroom</h2>
+                <h1 class="section-title">Learn With Astro Neelam</h1>
+            </div>
+
+            <div class="classroom-container">
+                
+                <!-- Slide Viewer Presentation Panel -->
+                <div class="presentation-panel">
+                    <h2 style="color: var(--primary-gold); font-family: var(--font-heading); margin-bottom: 15px; font-size: 1.8rem;">
+                        Course Presentation
+                    </h2>
+                    
+                    <div class="slide-viewer glass-card" id="slideViewer">
+                        <div class="empty-state" id="emptyState" style="display: none;">
+                            <i class="fa-solid fa-spinner fa-spin" style="font-size: 2rem; color: var(--primary-gold); margin-bottom: 15px;"></i><br>
+                            Loading slides... <br><br>
+                            <span style="font-size: 0.9rem; opacity: 0.7;">(If it does not open, please ensure you ran the `generate_slides.py` script.)</span>
+                        </div>
+                        <img id="currentSlideImage" src="" alt="Course Slide" style="display: none;">
+                        <div id="slideContentHtml" style="display: none; padding: 40px; width: 100%; height: 100%; overflow-y: auto; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: white;"></div>
+                    </div>
+
+                    <div class="controls">
+                        <button class="slide-btn" id="prevBtn" onclick="prevSlide()"><i class="fa-solid fa-chevron-left"></i> Prev</button>
+                        <div class="slide-counter" id="slideCounter">0 / 0</div>
+                        <button class="slide-btn" id="nextBtn" onclick="nextSlide()">Next <i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Instructor & Details Sidebar -->
+                <div class="sidebar-panel">
+                    
+                    <div class="instructor-card glass-card" data-tilt data-tilt-max="2" data-tilt-glare data-tilt-max-glare="0.1">
+                        <!-- Placeholder for Astro Neelam's Photo. Using existing available image if any, or default female icon -->
+                        <div style="font-size: 5rem; color: var(--primary-gold); margin-bottom: 15px;">
+                            <i class="fa-solid fa-user-graduate"></i>
+                        </div>
+                        <h3 style="color: var(--primary-gold); font-family: var(--font-heading); font-size: 1.5rem;">Astro Neelam</h3>
+                        <p style="color: var(--text-light); margin-top: 10px; font-size: 0.95rem; line-height: 1.6;">
+                            ज्योतिष, वास्तु शास्त्र और आध्यात्मिक उपचार विज्ञान में 15 से अधिक Years of Experience। इस डिजिटल मास्टरक्लास में आपका स्वागत है।
+                        </p>
+                    </div>
+
+                    <div class="glass-card" style="padding: 20px;">
+                        <h3 style="color: var(--primary-gold); font-family: var(--font-heading); margin-bottom: 15px; font-size: 1.3rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">
+                            Course Outline
+                        </h3>
+                        <ul class="module-list">
+                            <li onclick="jumpToSlide(0)">
+                                <i class="fa-solid fa-book-open"></i> Module 1: Introduction
+                            </li>
+                            <li onclick="jumpToSlide(20)">
+                                <i class="fa-solid fa-star"></i> Module 2: Vedic Astrology
+                            </li>
+                            <li onclick="jumpToSlide(50)">
+                                <i class="fa-solid fa-compass"></i> Module 3: Vastu Shastra
+                            </li>
+                            <li onclick="jumpToSlide(100)">
+                                <i class="fa-solid fa-hand-holding-hand"></i> Module 4: Lal Kitab Remedies
+                            </li>
+                            <li onclick="jumpToSlide(140)">
+                                <i class="fa-solid fa-scroll"></i> Module 5: Numerology
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+            
+            <div class="glass-card" style="margin-top: 50px; padding: 40px; text-align: center;" data-tilt data-tilt-max="2" data-tilt-glare data-tilt-max-glare="0.1">
+                <h2 style="color: var(--primary-gold); font-family: var(--font-heading); margin-bottom: 20px; font-size: 2rem;">Want to take the full course?</h2>
+                <p style="color: var(--text-light); font-size: 1.1rem; margin-bottom: 30px;">Registration is open for all our upcoming batches in online and offline modes. Join today for detailed guidance.</p>
+                <a href="contact.html" class="primary-btn" style="display: inline-block;">Enroll Now</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="glass-footer" style="margin-top: 80px;">
+        <div class="container footer-grid">
+            <div class="footer-column">
+                <h3>Useful Links</h3>
+                <ul>
+                    <li><a href="About.html">About</a></li>
+                    <li><a href="service.html">Services</a></li>
+                    <li><a href="Astrology.html">Astrology</a></li>
+                    <li><a href="learning.html">Learning</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="#">Love & Marriage Solution</a></li>
+                    <li><a href="#">Business Problem Solution</a></li>
+                    <li><a href="#">Education Related</a></li>
+                    <li><a href="#">Foreign Settlement</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Connect With Us</h3>
+                <div class="social-links">
+                    <a href="#" class="glass-icon"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="glass-icon"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="glass-icon"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="glass-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Ayush Shrivastava | All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <!-- Script to load slides_data.js. If missing, JS logic will catch it -->
+    <script src="assets/js/slides_data.js" onerror="window.slidesError = true;"></script>
+
+    <script>
+        let currentSlide = 0;
+        let slides = [];
+
+        const slideImage = document.getElementById('currentSlideImage');
+        const emptyState = document.getElementById('emptyState');
+        const slideCounter = document.getElementById('slideCounter');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function initViewer() {
+            // Check if slides_data.js loaded properly
+            if (window.slidesError || typeof presentationSlides === 'undefined' || presentationSlides.length === 0) {
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            slides = presentationSlides;
+            updateSlideView();
+        }
+
+        function updateSlideView() {
+            if (slides.length === 0) return;
+
+            emptyState.style.display = 'none';
+            let slide = slides[currentSlide];
+
+            const htmlSlide = document.getElementById('slideContentHtml');
+            if (slide.includes('.jpeg') || slide.includes('.png') || slide.includes('.jpg') || slide.includes('.svg')) {
+                htmlSlide.style.display = 'none';
+                slideImage.style.display = 'block';
+                slideImage.src = slide;
+            } else {
+                slideImage.style.display = 'none';
+                htmlSlide.style.display = 'flex';
+                htmlSlide.innerHTML = slide;
+            }
+            
+            slideCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
+
+            // Handle button states
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === slides.length - 1;
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlideView();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlideView();
+            }
+        }
+
+        function jumpToSlide(index) {
+            if (slides.length > 0) {
+                if (index < slides.length) {
+                    currentSlide = index;
+                } else {
+                    currentSlide = slides.length - 1; // max out
+                }
+                updateSlideView();
+            }
+        }
+
+        window.onload = initViewer;
+    </script>
+
+    <!-- Three.js for 3D Cosmic Background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <script src="assets/js/project.js"></script>
+</body>
+</html>
