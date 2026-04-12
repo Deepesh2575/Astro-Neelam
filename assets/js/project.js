@@ -55,7 +55,7 @@ if(canvas) {
     camera.lookAt(0, 0, 0);
 
     // Optimize renderer dynamically based on device
-    const isMobile = window.innerWidth < 768;
+    const isMobile = window.innerWidth < 768 || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
     
     // Antialiasing disabled on mobile for better performance
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !isMobile, powerPreference: "high-performance" });
