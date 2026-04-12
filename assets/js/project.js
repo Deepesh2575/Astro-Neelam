@@ -64,6 +64,8 @@ if(canvas) {
     // Tone mapping for realistic cinematic exposure
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.0;
+    
+    const isMobile = window.innerWidth < 768;
 
     // --- Texture Loading ---
     const textureLoader = new THREE.TextureLoader();
@@ -97,8 +99,10 @@ if(canvas) {
     const sunLight = new THREE.PointLight(0xfffaec, 8, 800);
     sunLight.position.set(0, 0, 0);
     sunLight.castShadow = true;
-    sunLight.shadow.mapSize.width = 4096; // Ultra High res realistic shadows
-    sunLight.shadow.mapSize.height = 4096;
+    // VERY IMPORTANT for iPhone: PointLight shadow maps are cube maps (6 faces).
+    // 4096 cube map uses ~400MB of VRAM, crashing iOS Safari. Max 512-1024 for mobile.
+    sunLight.shadow.mapSize.width = isMobile ? 512 : 1024; 
+    sunLight.shadow.mapSize.height = isMobile ? 512 : 1024;
     sunLight.shadow.camera.near = 5;
     sunLight.shadow.camera.far = 150;
     sunLight.shadow.bias = -0.001; // Prevent shadow acne effectively
@@ -290,7 +294,7 @@ if(canvas) {
     });
 
     // --- InstancedMesh Asteroid Belt ---
-    const asteroidCount = 3000;
+    const asteroidCount = isMobile ? 1000 : 3000;
     const astGeo = new THREE.DodecahedronGeometry(0.1, 1);
     const astMat = new THREE.MeshStandardMaterial({ color: 0x888888, roughness: 0.9 });
     const asteroidBelt = new THREE.InstancedMesh(astGeo, astMat, asteroidCount);
@@ -320,7 +324,7 @@ if(canvas) {
     scene.add(new THREE.Mesh(starfieldGeo, starfieldMat));
 
     const starsGeo = new THREE.BufferGeometry();
-    const starsCount = 8000;
+    const starsCount = isMobile ? 3000 : 8000;
     const starsPos = new Float32Array(starsCount * 3);
     const starsColors = new Float32Array(starsCount * 3);
     
@@ -345,7 +349,7 @@ if(canvas) {
     scene.add(stars);
 
     const dustGeo = new THREE.BufferGeometry();
-    const dustCount = 1500;
+    const dustCount = isMobile ? 500 : 1500;
     const dustPos = new Float32Array(dustCount * 3);
     for(let i=0; i < dustCount * 3; i+=3) {
         dustPos[i] = (Math.random() - 0.5) * 300;
