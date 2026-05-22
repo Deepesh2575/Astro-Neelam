@@ -21,6 +21,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -90,6 +91,7 @@ body {
   z-index: 1000;
   background: rgba(10, 10, 15, 0.7);
   backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
   border-bottom: 1px solid var(--glass-border);
   padding: 15px 0;
 }
@@ -100,10 +102,52 @@ body {
   align-items: center;
 }
 
+.logo a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo-text {
+  color: var(--primary-gold);
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  text-shadow: 0 0 10px rgba(226, 192, 116, 0.2);
+  transition: color 0.3s ease;
+}
+
+.logo a:hover .logo-text {
+  color: var(--secondary-gold);
+}
+
 .logo-img {
   height: 50px;
   width: auto;
   filter: drop-shadow(0px 0px 5px rgba(226, 192, 116, 0.3));
+}
+
+@media (max-width: 480px) {
+  .logo-text {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .logo-text {
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+  }
+}
+
+@media (max-width: 350px) {
+  .logo-text {
+    font-size: 0.85rem;
+    letter-spacing: 0px;
+  }
 }
 
 .main-nav ul {
@@ -366,6 +410,7 @@ body {
 .glass-footer {
   background: rgba(10, 10, 15, 0.8);
   backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border-top: 1px solid var(--glass-border);
   padding: 60px 0 20px;
 }
@@ -644,6 +689,7 @@ body {
     width: 100%;
     background: rgba(15, 15, 20, 0.95);
     backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--glass-border);
     clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
     transition: clip-path 0.4s ease-out;

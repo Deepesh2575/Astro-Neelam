@@ -121,6 +121,10 @@
           speak("Going to Services Page");
           setTimeout(() => window.location.href = "services.html", 2000);
         }
+        else if (transcript.includes("consultant")) {
+          speak("Going to Consultant Page");
+          setTimeout(() => window.location.href = "consultant.html", 2000);
+        }
         else if (transcript.includes("astrology")) {
           speak("Going to Astrology Page");
           setTimeout(() => window.location.href = "astrology.html", 2000);

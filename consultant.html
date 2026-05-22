@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultant | Astro Vastu Neelam</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
+    <style>
+        .consultant-icon-wrapper {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid var(--glass-border);
+            font-size: 5rem;
+            color: var(--primary-gold);
+            background: rgba(255, 255, 255, 0.03);
+            transition: transform 0.5s ease;
+        }
+        .service-card:hover .consultant-icon-wrapper {
+            transform: scale(1.05);
+        }
+        .price-tag {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 15px;
+            background: linear-gradient(135deg, var(--primary-gold), var(--secondary-gold));
+            color: #111;
+            font-weight: bold;
+            border-radius: 20px;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="bg-canvas"></canvas>
+
+    <header class="glass-header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="home.html">
+                    <img src="assets/img/802f368a-6415-4f42-8184-a4f618b8ed82.png" alt="Astro Logo" class="logo-img">
+                    <span class="logo-text">Astro Vastu Neelam</span>
+                </a>
+            </div>
+            <div class="menu-toggle"><i class="fa-solid fa-bars"></i></div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="About.html">About</a></li>
+                    <li><a href="service.html">Services</a></li>
+                    <li><a href="Astrology.html">Astrology</a></li>
+                    <li><a href="consultant.html" class="active">Consultant</a></li>
+                    <li><a href="learning.html">Learning</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main style="padding-top: 50px;">
+        <section class="services-section container">
+            <div class="section-header text-center">
+                <h2 class="section-subtitle">Expert Guidance</h2>
+                <h1 class="section-title">Consultation Services</h1>
+            </div>
+            <div class="service-grid">
+                <div class="service-card glass-card" data-tilt data-tilt-scale="1.02">
+                    <div class="service-img-wrapper"><img src="assets/images/hd-wallpaper-7742822_1280.png" alt="Vastu Construction"></div>
+                    <div class="service-info text-center">
+                        <h3>Vastu Construction</h3>
+                        <p>Expert Vastu guidance for your new construction projects to ensure prosperity and harmony.</p>
+                        <div class="price-tag">₹ 21,000</div>
+                    </div>
+                </div>
+                <div class="service-card glass-card" data-tilt data-tilt-scale="1.02">
+                    <div class="service-img-wrapper"><img src="assets/images/kundali-solutions.png" alt="Horoscope 30 min"></div>
+                    <div class="service-info text-center">
+                        <h3>Horoscope (30 min)</h3>
+                        <p>A quick yet comprehensive reading of your birth chart to answer your pressing questions.</p>
+                        <div class="price-tag">₹ 1,000</div>
+                    </div>
+                </div>
+                <div class="service-card glass-card" data-tilt data-tilt-scale="1.02">
+                    <div class="service-img-wrapper"><img src="assets/images/kundali.png" alt="Horoscope 1 hr"></div>
+                    <div class="service-info text-center">
+                        <h3>Horoscope (1 hr)</h3>
+                        <p>An in-depth analysis of your birth chart, planetary alignments, and future predictions.</p>
+                        <div class="price-tag">₹ 1,999</div>
+                    </div>
+                </div>
+                <div class="service-card glass-card" data-tilt data-tilt-scale="1.02">
+                    <div class="service-img-wrapper"><img src="assets/images/marriage-4226896_640.jpg" alt="Family Consultation"></div>
+                    <div class="service-info text-center">
+                        <h3>Family Consultation</h3>
+                        <p>Resolve family disputes, improve relationships, and bring peace to your household.</p>
+                        <div class="price-tag">₹ 5,000</div>
+                    </div>
+                </div>
+                <div class="service-card glass-card" data-tilt data-tilt-scale="1.02">
+                    <div class="service-img-wrapper"><img src="assets/images/idea-6571827_640.png" alt="Prashna Consultation"></div>
+                    <div class="service-info text-center">
+                        <h3>Prashna Consultation</h3>
+                        <p>Get immediate answers to specific questions based on the exact time of your query.</p>
+                        <div class="price-tag">₹ 3,999</div>
+                    </div>
+                </div>
+                <div class="service-card glass-card" data-tilt data-tilt-scale="1.02">
+                    <div class="service-img-wrapper"><img src="assets/images/businessman-6138818_640.png" alt="Business Consultant"></div>
+                    <div class="service-info text-center">
+                        <h3>Business Consultant</h3>
+                        <p>Strategic astrological advice to help your business grow, overcome obstacles, and maximize profits.</p>
+                        <div class="price-tag">₹ 3,999</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="glass-footer">
+        <div class="container footer-grid">
+            <div class="footer-column">
+                <h3>Useful Links</h3>
+                <ul>
+                    <li><a href="About.html">About</a></li>
+                    <li><a href="service.html">Services</a></li>
+                    <li><a href="Astrology.html">Astrology</a></li>
+                    <li><a href="consultant.html">Consultant</a></li>
+                    <li><a href="learning.html">Learning</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="#">Love & Marriage Solution</a></li>
+                    <li><a href="#">Business Problem Solution</a></li>
+                    <li><a href="#">Education Related</a></li>
+                    <li><a href="#">Foreign Settlement</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Connect With Us</h3>
+                <div class="social-links">
+                    <a href="#" class="glass-icon"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="glass-icon"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="glass-icon"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="glass-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Ayush Shrivastava | All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <script src="assets/js/project.js"></script>
+</body>
+</html>
