@@ -1,0 +1,314 @@
+.kundali-page {
+  padding-top: 55px;
+  padding-bottom: 80px;
+}
+
+.kundali-heading {
+  max-width: 760px;
+  margin: 0 auto 35px;
+}
+
+.glass-header .menu-toggle {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.kundali-heading .section-title,
+.kundali-results .section-title {
+  margin-bottom: 16px;
+}
+
+.kundali-intro {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+.kundali-form-card,
+.kundali-result-card {
+  padding: clamp(22px, 4vw, 42px);
+}
+
+.kundali-form-card {
+  max-width: 900px;
+  margin: 0 auto 60px;
+}
+
+.kundali-form-card h2,
+.kundali-result-card h3 {
+  color: var(--primary-gold);
+  font-family: var(--font-heading);
+}
+
+.kundali-form-card h2 {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+}
+
+.kundali-privacy {
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+
+.kundali-privacy i {
+  color: var(--primary-gold);
+  margin-right: 7px;
+}
+
+.kundali-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.kundali-field label {
+  display: block;
+  color: var(--text-light);
+  margin-bottom: 7px;
+}
+
+.kundali-field label span,
+.kundali-field small {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.kundali-field small {
+  display: block;
+  margin-top: 6px;
+}
+
+.kundali-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 13px;
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-light);
+  font: inherit;
+}
+
+.kundali-field input:focus {
+  outline: 2px solid var(--primary-gold);
+  outline-offset: 2px;
+}
+
+.kundali-field input::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+.kundali-submit,
+.print-kundali {
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+.kundali-submit {
+  margin-top: 28px;
+}
+
+.kundali-error {
+  color: #ff9a9a;
+  margin-top: 15px;
+}
+
+.kundali-results[hidden] {
+  display: none;
+}
+
+.kundali-results {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.kundali-result-card {
+  background: rgba(20, 25, 40, 0.72);
+}
+
+.birth-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--glass-border);
+  color: var(--text-muted);
+}
+
+.birth-summary strong {
+  color: var(--text-light);
+}
+
+.kundali-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0 34px;
+}
+
+.kundali-highlight {
+  padding: 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.kundali-highlight span,
+.kundali-highlight strong {
+  display: block;
+}
+
+.kundali-highlight span {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.kundali-highlight strong {
+  color: var(--primary-gold);
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  margin-top: 4px;
+}
+
+.kundali-chart-wrap,
+.planet-table-wrap {
+  margin-top: 30px;
+}
+
+.kundali-result-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+}
+
+.kundali-chart {
+  width: min(100%, 560px);
+  margin: 0 auto;
+  aspect-ratio: 1;
+}
+
+.kundali-chart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.kundali-chart .chart-outline,
+.kundali-chart .chart-divider {
+  fill: none;
+  stroke: var(--primary-gold);
+  stroke-width: 1.5;
+}
+
+.kundali-chart .chart-house-number {
+  fill: var(--text-muted);
+  font: 11px var(--font-body);
+}
+
+.kundali-chart .chart-sign {
+  fill: var(--primary-gold);
+  font: 13px var(--font-heading);
+}
+
+.kundali-chart .chart-planets {
+  fill: var(--text-light);
+  font: 11px var(--font-body);
+}
+
+.planet-table-wrap {
+  overflow-x: auto;
+}
+
+.planet-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.planet-table th,
+.planet-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.planet-table th {
+  color: var(--primary-gold);
+  font-weight: 600;
+}
+
+.kundali-disclaimer {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin: 24px 0;
+}
+
+.print-kundali {
+  display: block;
+  margin: 0 auto;
+}
+
+@media (max-width: 600px) {
+  .kundali-form-grid,
+  .kundali-highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .kundali-page {
+    padding-top: 35px;
+  }
+
+  .kundali-heading .section-title {
+    font-size: 2rem;
+  }
+}
+
+@media print {
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  #bg-canvas,
+  .glass-header,
+  .kundali-heading,
+  .kundali-form-card,
+  .glass-footer,
+  .print-kundali {
+    display: none !important;
+  }
+
+  .kundali-page {
+    max-width: none;
+    padding: 0;
+  }
+
+  .kundali-results,
+  .kundali-result-card {
+    display: block !important;
+    color: #111 !important;
+    background: #fff !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .kundali-result-card h3,
+  .kundali-highlight strong,
+  .planet-table th,
+  .kundali-chart .chart-sign {
+    color: #704b0d !important;
+  }
+
+  .birth-summary,
+  .kundali-highlight span,
+  .kundali-disclaimer,
+  .planet-table td,
+  .kundali-chart .chart-planets,
+  .kundali-chart .chart-house-number {
+    color: #222 !important;
+  }
+
+  .kundali-chart .chart-outline,
+  .kundali-chart .chart-divider {
+    stroke: #704b0d !important;
+  }
+}
