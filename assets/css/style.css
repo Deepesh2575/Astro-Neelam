@@ -385,6 +385,39 @@ body {
   font-size: 0.95rem;
 }
 
+/* --- Video Gallery --- */
+.video-section {
+  padding: 80px 20px;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.video-card {
+  padding: 20px;
+}
+
+.video-card h3 {
+  color: var(--primary-gold);
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+}
+
+.video-card video {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  height: auto;
+  margin: 0 auto;
+  background: #05050a;
+  border-radius: 12px;
+}
+
 /* --- Counters Section --- */
 .counter-section {
   padding: 60px 20px 100px;

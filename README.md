@@ -8,6 +8,7 @@ Welcome to **Astro-Vastu-Neelam**, an interactive, ultra-premium 3D Web Experien
 - **Interactive 3D Depth**: Integrated `Vanilla-tilt.js` allows the UI cards to responsively tilt based on mouse movement, perfectly complementing the 3D space background.
 - **Clean Architecture**: Professionally structured directory sorting HTML files at the root and all styling, scripts, and imagery securely inside an `assets/` folder.
 - **Fully Responsive**: Carefully designed to look breathtaking on both Desktop and Mobile devices.
+- **Video Gallery**: Plays two featured MP4 videos directly on the home page.
 - **On-Device Kundali Generator**: Creates a North Indian-style Vedic chart from birth details without sending them to an API. The chart uses simplified astronomical calculations and should be treated as an approximate preview.
 
 ## 🚀 How to Run
@@ -50,6 +51,8 @@ If you have Node.js installed:
 ├── About.html           # Detailed information
 ├── Astrology.html       # Astrological expertise 
 ├── kundali.html         # Private, on-device kundali generator
+├── WhatsApp Video 2026-12-20 at 19.26.34.mp4
+├── WhatsApp Video 2026-12-20 at 19.27.46.mp4
 ├── certificate.html     # Credentials and client trust
 ├── contact.html         # Glassmorphic contact details
 ├── home.html            # Main landing page
