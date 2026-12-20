@@ -210,6 +210,13 @@ body {
   text-align: center;
 }
 
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
 .hero-title {
   font-family: var(--font-heading);
   font-size: 3.5rem;
